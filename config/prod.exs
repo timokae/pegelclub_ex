@@ -20,7 +20,8 @@ config :logger, level: :info
 # to the previous section and set your `:url` port to 443:
 #
 config :pegelclub_ex, PegelclubExWeb.Endpoint,
-  url: [host: "app.bochum-pegel.club", port: 443]
+  url: [host: "*.bochum-pegel.club", port: 443],
+  check_origin: ["//bochum-pegel.club", "//app.bochum-pegel.club"]
 #       https: [
 #         ...,
 #         port: 443,
