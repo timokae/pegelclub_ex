@@ -6,13 +6,13 @@ defmodule PegelclubExWeb.MatchController do
 
   def index(conn, _params) do
     matches = Game.list_matches()
-    stats = Game.all_match_stats
+    stats = Game.all_match_stats()
 
     render(conn, "index.html", matches: matches, stats: stats)
   end
 
   def new(conn, _params) do
-    changeset = Game.change_match(%Match{}, %{played_at: Date.utc_today})
+    changeset = Game.change_match(%Match{}, %{played_at: Date.utc_today()})
 
     render(conn, "new.html", changeset: changeset)
   end
@@ -30,7 +30,9 @@ defmodule PegelclubExWeb.MatchController do
   end
 
   def show(conn, %{"id" => id}) do
-    match = Game.get_match!(id)
+    match =
+      id
+      |> Game.get_match!()
       |> Repo.preload(scores: :player)
 
     render(conn, "show.html",

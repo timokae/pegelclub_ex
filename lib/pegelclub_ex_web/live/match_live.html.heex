@@ -13,6 +13,7 @@
   <div class="is-flex is-justify-content-center is-flex-wrap-wrap has-gap-5">
     <%= link "Gast hinzufügen", to: Routes.match_score_path(@socket, :new, @match), class: "button has-soft-shadow" %>
     <%= link "Control Panel", to: Routes.live_path(@socket, PegelclubExWeb.ControlPanelLive, @match), class: "button has-soft-shadow" %>
+    <%= link "Match Teams", to: Routes.live_path(@socket, PegelclubExWeb.CreateTeamsLive, @match), class: "button has-soft-shadow" %>
   </div>
 
   <div class="mt-6 is-size-7">

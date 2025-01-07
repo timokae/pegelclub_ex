@@ -23,6 +23,7 @@ defmodule PegelclubExWeb.Router do
 
     live "/match_live/:id", MatchLive
     live "/control_panel_live/:id", ControlPanelLive
+    live "/create_teams/:id", CreateTeamsLive
 
     get "/", PageController, :index
     get "/hello", HelloController, :index

@@ -1,0 +1,54 @@
+<section class="hero is-primary is-small">
+  <div class="hero-body">
+    <p class="title">
+      Teams finden
+    </p>
+  </div>
+</section>
+
+<section class="content-container pt-3">
+  <%= link to: Routes.live_path(@socket, PegelclubExWeb.MatchLive, @match.id), class: "button is-ghost" do %>
+    <span class="icon">
+      <i class="ri-arrow-left-line"></i>
+    </span>
+    <span>Zurück</span>
+  <% end %>
+
+  <div class="columns is-multiline is-mobile name-selector mb-0 px-1 mt-5">
+    <%= for {_, player} <- @players do %>
+      <div class="control-panel-selector column is-half">
+        <button
+          id={dom_id(player, "player")}
+          phx-click="toggle-player"
+          value={player.id}
+          class={if player.selected, do: "button is-full-width", else: "button is-full-width is-light"}
+        >
+          <%= player.name %>
+        </button>
+      </div>
+    <% end  %>
+  </div>
+
+  <hr class="my-5">
+
+  <div class="columns is-mobile" style="">
+    <div class="column is-half p-2">
+      <button phx-click="pairs" class="button is-primary is-full-width">Paare</button>
+    </div>
+    <div class="column is-half p-2">
+      <button phx-click="two-teams" class="button is-primary is-full-width">Zwei Teams</button>
+    </div>
+  </div>
+
+  <hr class="my-5">
+
+  <ul>
+    <%= for {team, index} <- Enum.with_index(@generated_teams) do %>
+      <li class="mt-4">
+        <h3 class="has-text-weight-bold">Team <%= index + 1 %></h3>
+        <p><%= team |> Enum.map(&(&1.name)) |> Enum.join(", ") %></p>
+      </li>
+    <% end  %>
+  </ul>
+
+</section>
