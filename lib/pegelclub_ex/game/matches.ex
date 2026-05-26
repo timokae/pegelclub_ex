@@ -59,9 +59,15 @@ defmodule PegelclubEx.Game.Matches do
   end
 
   def stats(%Match{} = match) do
-    match = Repo.preload(match, scores: :player)
+    match =
+      if Ecto.assoc_loaded?(match.scores),
+        do: match,
+        else: Repo.preload(match, scores: :player)
 
-    pudel_king = pudel_king_value(match)
+    pudel_king =
+      if Ecto.assoc_loaded?(match.scores),
+        do: match.scores |> Enum.map(& &1.penalty_pudel) |> Enum.max(fn -> 0 end),
+        else: pudel_king_value(match)
 
     score_totals = total(match, pudel_king)
 
@@ -97,7 +103,8 @@ defmodule PegelclubEx.Game.Matches do
   end
 
   def all_stats() do
-    list()
+    Repo.all(Match)
+    |> Repo.preload(scores: :player)
     |> Map.new(fn match -> {match.id, stats(match)} end)
   end
 
