@@ -98,7 +98,9 @@ defmodule PegelclubEx.Game.Matches do
       average: average,
       penalty_king: penalty_king,
       penalty_saver: penalty_saver,
-      penalties_not_present: penalties_not_present
+      penalties_not_present: penalties_not_present,
+      scores_count: Enum.count(match.scores),
+      paid_count: Enum.count(match.scores, & &1.has_payed)
     }
   end
 
