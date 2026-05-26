@@ -45,9 +45,9 @@ defmodule PegelclubExWeb do
   def live_view do
     quote do
       use Phoenix.LiveView,
-        layout: {PegelclubExWeb.LayoutView, "live.html"}
+        layout: {PegelclubExWeb.LayoutView, :live}
 
-        alias Phoenix.LiveView.JS
+      alias Phoenix.LiveView.JS
 
       unquote(view_helpers())
     end

@@ -41,7 +41,7 @@
   <span id="scores" phx-update="replace"></span>
   <div class="mt-6 is-flex is-flex-direction-column has-gap-2">
     <%= for score <- @scores do %>
-      <.live_component module={PegelclubExWeb.ScoreComponent}, id={dom_id(score, "score")}, score={score}, match_stats={@match_stats} />
+      <.live_component module={PegelclubExWeb.ScoreComponent} id={dom_id(score, "score")} score={score} match_stats={@match_stats} />
     <% end %>
   </div>
 
