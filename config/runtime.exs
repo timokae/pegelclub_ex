@@ -20,6 +20,12 @@ if System.get_env("PHX_SERVER") do
   config :pegelclub_ex, PegelclubExWeb.Endpoint, server: true
 end
 
+if config_env() != :prod do
+  if database_url = System.get_env("DATABASE_URL") do
+    config :pegelclub_ex, PegelclubEx.Repo, url: database_url
+  end
+end
+
 if config_env() == :prod do
   database_url =
     System.get_env("DATABASE_URL") ||

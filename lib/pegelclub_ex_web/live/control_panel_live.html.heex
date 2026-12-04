@@ -1,3 +1,7 @@
+<div class="notification is-warning is-light mx-4 mt-4" style="display: none;" phx-disconnected={JS.show()} phx-connected={JS.hide()}>
+  Verbindung unterbrochen – wird wiederhergestellt...
+</div>
+
 <section class="content-container pt-4">
 
   <%= link to: Routes.live_path(@socket, PegelclubExWeb.MatchLive, @match.id), class: "button is-ghost" do %>
