@@ -26,8 +26,6 @@ defmodule PegelclubExWeb.Router do
     live "/create_teams/:id", CreateTeamsLive
 
     get "/", PageController, :index
-    get "/hello", HelloController, :index
-    get "/hello/:messenger", HelloController, :show
     resources "/players", PlayerController, only: [:new, :create, :edit, :update, :index]
 
     resources "/matches", MatchController, only: [:index, :show, :new, :create, :delete] do
