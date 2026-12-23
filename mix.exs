@@ -32,27 +32,28 @@ defmodule PegelclubEx.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:bcrypt_elixir, "~> 3.1"},
-      {:phoenix, "~> 1.6.16"},
-      {:phoenix_ecto, "~> 4.5.1"},
-      {:ecto_sql, "~> 3.11.1"},
+      {:bcrypt_elixir, "~> 4.0"},
+      {:phoenix, "~> 1.8.3"},
+      {:phoenix_view, "~> 2.0"},
+      {:phoenix_ecto, "~> 4.7"},
+      {:ecto_sql, "~> 3.15"},
       {:postgrex, ">= 0.0.0"},
-      {:phoenix_html, "~> 4.1.1"},
-      {:phoenix_live_reload, "~> 1.5.3", only: :dev},
-      {:phoenix_live_view, "~> 0.20.11"},
-      {:floki, ">= 0.35.4", only: :test},
-      {:phoenix_live_dashboard, "~> 0.8.3"},
-      {:esbuild, "~> 0.8.1", runtime: Mix.env() == :dev},
-      {:swoosh, "~> 1.16.3"},
-      {:telemetry_metrics, "~> 1.0"},
-      {:telemetry_poller, "~> 1.0"},
-      {:gettext, "~> 0.24"},
-      {:jason, "~> 1.4.1"},
-      {:plug_cowboy, "~> 2.7.1"},
-      {:dart_sass, "~> 0.7", runtime: Mix.env() == :dev},
+      {:phoenix_html, "~> 4.4"},
+      {:phoenix_html_helpers, "~> 1.0"},
+      {:phoenix_live_reload, "~> 1.7", only: :dev},
+      {:phoenix_live_view, "~> 1.2"},
+      {:lazy_html, ">= 0.1.0", only: :test},
+      {:phoenix_live_dashboard, "~> 0.9"},
+      {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
+      {:dart_sass, "~> 0.8", runtime: Mix.env() == :dev},
+      {:swoosh, "~> 1.32"},
+      {:telemetry_metrics, "~> 1.2"},
+      {:telemetry_poller, "~> 1.3"},
+      {:gettext, "~> 1.0"},
+      {:jason, "~> 1.4"},
+      {:plug_cowboy, "~> 2.9"},
       {:bulma, "0.9.4"},
-      {:timex, "~> 3.7.8"},
-      {:phoenix_html_helpers, "~> 1.0"}
+      {:timex, "~> 4.0"}
     ]
   end
 

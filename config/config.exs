@@ -31,10 +31,10 @@ config :swoosh, :api_client, false
 
 # Configure esbuild (the version is required)
 config :esbuild,
-  version: "0.14.29",
+  version: "0.25.0",
   default: [
     args:
-      ~w(js/app.js --bundle --target=es2017 --outdir=../priv/static/assets --external:/fonts/* --external:/images/*),
+      ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets --external:/fonts/* --external:/images/*),
     cd: Path.expand("../assets", __DIR__),
     env: %{"NODE_PATH" => Path.expand("../deps", __DIR__)}
   ]
@@ -48,9 +48,9 @@ config :logger, :console,
 config :phoenix, :json_library, Jason
 
 config :dart_sass,
-  version: "1.61.0",
+  version: "1.97.3",
   default: [
-    args: ~w(--load-path=../deps/bulma css:../priv/static/assets),
+    args: ~w(--load-path=../deps/bulma --quiet-deps css:../priv/static/assets),
     cd: Path.expand("../assets", __DIR__)
   ]
 

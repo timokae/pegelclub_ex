@@ -3,7 +3,6 @@ defmodule PegelclubExWeb.ErrorHelpers do
   Conveniences for translating and building error messages.
   """
 
-  import Phoenix.HTML.Form
   use PhoenixHTMLHelpers
 
   @doc """
@@ -11,10 +10,7 @@ defmodule PegelclubExWeb.ErrorHelpers do
   """
   def error_tag(form, field) do
     Enum.map(Keyword.get_values(form.errors, field), fn error ->
-      content_tag(:span, translate_error(error),
-        class: "invalid-feedback",
-        phx_feedback_for: input_name(form, field)
-      )
+      content_tag(:span, translate_error(error), class: "invalid-feedback")
     end)
   end
 

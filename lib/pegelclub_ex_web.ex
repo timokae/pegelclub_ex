@@ -19,10 +19,12 @@ defmodule PegelclubExWeb do
 
   def controller do
     quote do
-      use Phoenix.Controller, namespace: PegelclubExWeb
+      use Phoenix.Controller,
+        formats: [html: "View", json: "View"],
+        layouts: [html: {PegelclubExWeb.LayoutView, :app}]
 
       import Plug.Conn
-      import PegelclubExWeb.Gettext
+      use Gettext, backend: PegelclubExWeb.Gettext
       alias PegelclubExWeb.Router.Helpers, as: Routes
     end
   end
@@ -35,7 +37,7 @@ defmodule PegelclubExWeb do
 
       # Import convenience functions from controllers
       import Phoenix.Controller,
-        only: [get_flash: 1, get_flash: 2, view_module: 1, view_template: 1]
+        only: [view_module: 1, view_template: 1]
 
       # Include shared imports and aliases for views
       unquote(view_helpers())
@@ -73,7 +75,7 @@ defmodule PegelclubExWeb do
 
   def router do
     quote do
-      use Phoenix.Router
+      use Phoenix.Router, helpers: true
 
       import Plug.Conn
       import Phoenix.Controller
@@ -84,7 +86,7 @@ defmodule PegelclubExWeb do
   def channel do
     quote do
       use Phoenix.Channel
-      import PegelclubExWeb.Gettext
+      use Gettext, backend: PegelclubExWeb.Gettext
     end
   end
 
@@ -102,7 +104,7 @@ defmodule PegelclubExWeb do
       import Phoenix.View
 
       import PegelclubExWeb.ErrorHelpers
-      import PegelclubExWeb.Gettext
+      use Gettext, backend: PegelclubExWeb.Gettext
       alias PegelclubExWeb.Router.Helpers, as: Routes
 
       import PegelclubExWeb.Helpers
