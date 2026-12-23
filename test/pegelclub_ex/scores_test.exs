@@ -289,7 +289,6 @@ defmodule PegelclubEx.ScoresTest do
       }
       regular_score = empty_score_fixture(attrs)
       guest_score = guest_score_fixture(attrs)
-      result = 1500
 
       assert Scores.total(regular_score, 2) == 1525 + @starting_fee
       assert Scores.total(guest_score, 2) == 1525 + @guest_starting_fee
