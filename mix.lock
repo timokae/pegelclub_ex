@@ -1,6 +1,6 @@
 %{
   "bcrypt_elixir": {:hex, :bcrypt_elixir, "4.0.0", "d40897043e51b0d0453f81df326da3a9bff7413d5fdc13541529538d7cb6d34a", [:make, :mix], [{:elixir_make, "~> 0.6", [hex: :elixir_make, repo: "hexpm", optional: false]}], "hexpm", "7c0673d36990424109895199410af9fe793343be4749455c1381c77dd3796730"},
-  "bulma": {:hex, :bulma, "0.9.4", "c668580bbced104697d3ad244980ee82a9749454d2f3745e2c6830a5043d35be", [:mix], [], "hexpm", "e9115bc0698829bda94d3cbc6424bff73019af756c812b85dc00e51f7f3bd9b0"},
+  "bulma": {:hex, :bulma, "1.0.2", "50dfffe8d28b0bd527418560223b407f9e80e990e187e1653b17eff818f8fcbe", [:mix], [], "hexpm", "27745727ff7f451d140a2438c0ca4448bc8ca73e0a6d2d4f24e1b5b9ced8a774"},
   "cc_precompiler": {:hex, :cc_precompiler, "0.1.11", "8c844d0b9fb98a3edea067f94f616b3f6b29b959b6b3bf25fee94ffe34364768", [:mix], [{:elixir_make, "~> 0.7", [hex: :elixir_make, repo: "hexpm", optional: false]}], "hexpm", "3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9"},
   "combine": {:hex, :combine, "0.10.0", "eff8224eeb56498a2af13011d142c5e7997a80c8f5b97c499f84c841032e429f", [:mix], [], "hexpm", "1b1dbc1790073076580d0d1d64e42eae2366583e7aecd455d1215b0d16f2451b"},
   "cowboy": {:hex, :cowboy, "2.23.0", "b76410b9f7e4e639b530efbdda3f035b238daa8b0b8c04da109bf03cb46f42ad", [:make, :rebar3], [{:cowlib, ">= 2.24.0 and < 3.0.0", [hex: :cowlib, repo: "hexpm", optional: false]}, {:ranch, ">= 1.8.0 and < 3.0.0", [hex: :ranch, repo: "hexpm", optional: false]}], "hexpm", "40b15386b441034566ff84ec98323a7d526ffdbe9ae7211931996773b6a1ce4d"},

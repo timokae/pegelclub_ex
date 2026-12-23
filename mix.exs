@@ -52,7 +52,7 @@ defmodule PegelclubEx.MixProject do
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.4"},
       {:plug_cowboy, "~> 2.9"},
-      {:bulma, "0.9.4"},
+      {:bulma, "~> 1.0"},
       {:timex, "~> 4.0"}
     ]
   end

@@ -1,3 +1,7 @@
+// Loaded so that @extend can find the Bulma classes.
+@use "sass" as bulma;
+@use "variables" as *;
+
 .control-panel-selector {
   @extend .p-2 !optional;
 
@@ -10,6 +14,6 @@
   }
 
   input[type="radio"]:checked+label {
-    @extend .is-success !optional;
+    background-color: $success;
   }
 }

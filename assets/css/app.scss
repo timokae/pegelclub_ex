@@ -1,14 +1,20 @@
 /* This file is for your main application CSS */
 // @import "./phoenix.css";
 
-@import "./variables.scss";
+@use "variables" as *;
 
-@import "bulma";
+// Bulma is loaded from deps/bulma (see the dart_sass load path in config.exs).
+@use "sass" as bulma with (
+  $family-primary: $family-primary,
+  $primary: $primary,
+  $danger: $danger,
+  $success: $success
+);
 
-@import "./customization.scss";
-@import "./switch.scss";
-@import "./control_panel.scss";
-@import "./score_box.scss";
+@use "customization";
+@use "switch";
+@use "control_panel";
+@use "score_box";
 
 .page-container {
   min-height: 100vh;
