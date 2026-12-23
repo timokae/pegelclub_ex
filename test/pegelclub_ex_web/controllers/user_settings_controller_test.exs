@@ -10,7 +10,7 @@ defmodule PegelclubExWeb.UserSettingsControllerTest do
     test "renders settings page", %{conn: conn} do
       conn = get(conn, ~p"/users/settings")
       response = html_response(conn, 200)
-      assert response =~ "<h1>Settings</h1>"
+      assert response =~ "Account bearbeiten"
     end
 
     test "redirects if user is not logged in" do
@@ -44,14 +44,14 @@ defmodule PegelclubExWeb.UserSettingsControllerTest do
           "action" => "update_password",
           "current_password" => "invalid",
           "user" => %{
-            "password" => "too short",
+            "password" => "short",
             "password_confirmation" => "does not match"
           }
         })
 
       response = html_response(old_password_conn, 200)
-      assert response =~ "<h1>Settings</h1>"
-      assert response =~ "should be at least 12 character(s)"
+      assert response =~ "Account bearbeiten"
+      assert response =~ "should be at least 8 character(s)"
       assert response =~ "does not match password"
       assert response =~ "is not valid"
 
@@ -83,7 +83,7 @@ defmodule PegelclubExWeb.UserSettingsControllerTest do
         })
 
       response = html_response(conn, 200)
-      assert response =~ "<h1>Settings</h1>"
+      assert response =~ "Account bearbeiten"
       assert response =~ "must have the @ sign and no spaces"
       assert response =~ "is not valid"
     end
