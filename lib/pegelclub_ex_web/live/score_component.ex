@@ -12,7 +12,7 @@ defmodule PegelclubExWeb.ScoreComponent do
       <header class="is-flex is-flex-direction-row is-justify-content-space-between">
         <div class="is-flex is-flex-direction-row is-align-items-center">
           <.link
-            patch={~p"/matches/#{@score.match_id}/scores/#{@score}/edit"}
+            navigate={~p"/matches/#{@score.match_id}/scores/#{@score}/edit"}
             class="has-text-grey-dark has-text-weight-bold mr-2"
           >
             <%= @score.player.name %>
@@ -44,7 +44,7 @@ defmodule PegelclubExWeb.ScoreComponent do
         </div>
 
         <.link
-          patch={~p"/matches/#{@score.match_id}/scores/#{@score}/edit"}
+          navigate={~p"/matches/#{@score.match_id}/scores/#{@score}/edit"}
           class="has-text-grey-dark has-text-weight-bold"
         >
         <button class="button is-ghost">
