@@ -20,23 +20,18 @@ defmodule PegelclubEx.GameTest do
       assert Game.get_score!(score.id) == score
     end
 
-    test "create_score/1 with valid data creates a score" do
-      valid_attrs = %{delay: 42, early_leave: 42, is_present: true, other: 42, penalty_100: 42, penalty_125: 42, penalty_150: 42, penalty_175: 42, penalty_25: 42, penalty_50: 42, penalty_500: 42, penalty_75: 42, penalty_pudel: 42}
+    test "create_score/1 with valid data creates a score with zero penalties" do
+      {:ok, player} = Game.create_player(%{name: "Anna", guest: false})
+      {:ok, match} = Game.create_match(%{played_at: ~D[2020-10-01]})
 
-      assert {:ok, %Score{} = score} = Game.create_score(valid_attrs)
-      assert score.delay == 42
-      assert score.early_leave == 42
+      assert {:ok, %Score{} = score} =
+               Game.create_score(%{player_id: player.id, match_id: match.id, penalty_25: 42})
+
+      assert score.player_id == player.id
+      assert score.match_id == match.id
+      assert score.penalty_25 == 0
       assert score.is_present == true
-      assert score.other == 42
-      assert score.penalty_100 == 42
-      assert score.penalty_125 == 42
-      assert score.penalty_150 == 42
-      assert score.penalty_175 == 42
-      assert score.penalty_25 == 42
-      assert score.penalty_50 == 42
-      assert score.penalty_500 == 42
-      assert score.penalty_75 == 42
-      assert score.penalty_pudel == 42
+      assert score.has_payed == false
     end
 
     test "create_score/1 with invalid data returns error changeset" do

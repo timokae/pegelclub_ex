@@ -28,9 +28,12 @@ defmodule PegelclubEx.Game.Score do
   end
 
   @doc false
+  @changeset_fields [:player_id, :match_id, :penalty_pudel, :penalty_25, :penalty_50, :penalty_75, :penalty_100, :penalty_125, :penalty_150, :penalty_175, :penalty_500, :delay, :early_leave, :other, :is_present]
+
   def changeset(score, attrs) do
     score
-    |> cast(attrs, [:player_id, :match_id, :penalty_pudel, :penalty_25, :penalty_50, :penalty_75, :penalty_100, :penalty_125, :penalty_150, :penalty_175, :penalty_500, :delay, :early_leave, :other, :is_present])
+    |> cast(attrs, @changeset_fields)
+    |> validate_required(@changeset_fields)
   end
 
   def create_changeset(score, attrs) do

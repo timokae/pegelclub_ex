@@ -8,6 +8,10 @@ defmodule PegelclubEx.GameFixtures do
   Generate a score.
   """
   def score_fixture(attrs \\ %{}) do
+    {:ok, player} = PegelclubEx.Game.create_player(%{name: "Fixture Player", guest: false})
+    {:ok, match} = PegelclubEx.Game.create_match(%{played_at: ~D[2020-10-01]})
+    {:ok, score} = PegelclubEx.Game.create_score(%{player_id: player.id, match_id: match.id})
+
     {:ok, score} =
       attrs
       |> Enum.into(%{
@@ -25,7 +29,7 @@ defmodule PegelclubEx.GameFixtures do
         penalty_75: 42,
         penalty_pudel: 42
       })
-      |> PegelclubEx.Game.create_score()
+      |> then(&PegelclubEx.Game.update_score(score, &1))
 
     score
   end
