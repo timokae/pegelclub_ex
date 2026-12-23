@@ -9,7 +9,7 @@
 <section class="content-container pt-4">
 
   <div class="is-flex is-justify-content-center has-gap-6">
-    <%= link "Neues Spiel", to: Routes.match_path(@conn, :new), class: "button is-primary" %>
+    <%= link "Neues Spiel", to: ~p"/matches/new", class: "button is-primary" %>
   </div>
 
   <div class="table-container mt-6">
@@ -27,7 +27,7 @@
     <%= for match <- @matches do %>
       <tr>
         <td class="is-white-space-nowrap">
-          <%= link date_format(match.played_at), to: Routes.live_path(@conn, PegelclubExWeb.MatchLive, match.id) %>
+          <%= link date_format(match.played_at), to: ~p"/match_live/#{match.id}" %>
         </td>
         <td class="has-text-right is-white-space-nowrap"><%= currency_format(@stats[match.id][:total] + @stats[match.id][:penalties_not_present]) %></td>
         <td class="has-text-right is-white-space-nowrap"><%= currency_format @stats[match.id][:average] %></td>

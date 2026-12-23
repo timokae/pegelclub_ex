@@ -4,7 +4,7 @@
 
 <section class="content-container pt-4">
 
-  <%= link to: Routes.live_path(@socket, PegelclubExWeb.MatchLive, @match.id), class: "button is-ghost" do %>
+  <%= link to: ~p"/match_live/#{@match.id}", class: "button is-ghost" do %>
     <span class="icon">
       <i class="ri-arrow-left-line"></i>
     </span>

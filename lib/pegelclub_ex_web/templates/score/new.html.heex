@@ -7,7 +7,7 @@
 </section>
 
 <section class="content-container pt-6">
-  <.form :let={f} for={@changeset} action={Routes.match_score_path(@conn, :create, @match)}>
+  <.form :let={f} for={@changeset} action={~p"/matches/#{@match}/scores"}>
 
     <%= hidden_input f, :match_id %>
 
@@ -23,9 +23,9 @@
 
   <hr class="my-5"/>
 
-  <%= link "Neuen Spieler erstellen", to: Routes.player_path(@conn, :new, redirect: URI.encode_www_form(Routes.match_score_path(@conn, :new, @match.id))) %>
+  <%= link "Neuen Spieler erstellen", to: ~p"/players/new?#{[redirect: URI.encode_www_form(~p"/matches/#{@match.id}/scores/new")]}" %>
 
   <hr class="my-5"/>
 
-  <span><%= link "Zurück", to: Routes.live_path(@conn, PegelclubExWeb.MatchLive, @match.id) %></span>
+  <span><%= link "Zurück", to: ~p"/match_live/#{@match.id}" %></span>
 </section>

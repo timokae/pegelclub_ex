@@ -22,7 +22,7 @@ defmodule PegelclubExWeb.MatchController do
       {:ok, match} ->
         conn
         |> put_flash(:info, "Match created successfully.")
-        |> redirect(to: Routes.live_path(conn, PegelclubExWeb.MatchLive, match.id))
+        |> redirect(to: ~p"/match_live/#{match.id}")
 
       {:error, %Ecto.Changeset{} = changeset} ->
         render(conn, "new.html", changeset: changeset)
@@ -48,6 +48,6 @@ defmodule PegelclubExWeb.MatchController do
 
     conn
     |> put_flash(:info, "Spielstand erfolgreich gelöscht!")
-    |> redirect(to: Routes.match_path(conn, :index))
+    |> redirect(to: ~p"/matches")
   end
 end

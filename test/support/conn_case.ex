@@ -24,7 +24,7 @@ defmodule PegelclubExWeb.ConnCase do
       import Phoenix.ConnTest
       import PegelclubExWeb.ConnCase
 
-      alias PegelclubExWeb.Router.Helpers, as: Routes
+      use PegelclubExWeb, :verified_routes
 
       # The default endpoint for testing
       @endpoint PegelclubExWeb.Endpoint

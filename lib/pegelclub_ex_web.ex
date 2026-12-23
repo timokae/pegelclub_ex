@@ -17,6 +17,8 @@ defmodule PegelclubExWeb do
   and import those modules here.
   """
 
+  def static_paths, do: ~w(assets fonts images favicon.ico robots.txt)
+
   def controller do
     quote do
       use Phoenix.Controller,
@@ -25,7 +27,8 @@ defmodule PegelclubExWeb do
 
       import Plug.Conn
       use Gettext, backend: PegelclubExWeb.Gettext
-      alias PegelclubExWeb.Router.Helpers, as: Routes
+
+      unquote(verified_routes())
     end
   end
 
@@ -75,7 +78,7 @@ defmodule PegelclubExWeb do
 
   def router do
     quote do
-      use Phoenix.Router, helpers: true
+      use Phoenix.Router, helpers: false
 
       import Plug.Conn
       import Phoenix.Controller
@@ -105,9 +108,19 @@ defmodule PegelclubExWeb do
 
       import PegelclubExWeb.ErrorHelpers
       use Gettext, backend: PegelclubExWeb.Gettext
-      alias PegelclubExWeb.Router.Helpers, as: Routes
 
       import PegelclubExWeb.Helpers
+
+      unquote(verified_routes())
+    end
+  end
+
+  def verified_routes do
+    quote do
+      use Phoenix.VerifiedRoutes,
+        endpoint: PegelclubExWeb.Endpoint,
+        router: PegelclubExWeb.Router,
+        statics: PegelclubExWeb.static_paths()
     end
   end
 

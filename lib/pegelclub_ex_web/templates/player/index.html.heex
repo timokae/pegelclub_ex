@@ -7,7 +7,7 @@
 </section>
 
 <section class="content-container pt-6">
-  <%= link "Spieler anlegen", to: Routes.player_path(@conn, :new), class: "button is-rounded mt-5" %>
+  <%= link "Spieler anlegen", to: ~p"/players/new", class: "button is-rounded mt-5" %>
 
   <table class="table mt-5">
     <thead>
@@ -20,7 +20,7 @@
     <tbody>
       <%= for player <- @players do %>
           <tr>
-            <td><%= link player.name, to: Routes.player_path(@conn, :edit, player) %></td>
+            <td><%= link player.name, to: ~p"/players/#{player}/edit" %></td>
             <td><%= player_type(player) %></td>
             <td><%= if player.active, do: "Aktiv", else: "Inaktiv" %></td>
           </tr>

@@ -83,7 +83,7 @@ defmodule PegelclubExWeb.UserResetPasswordControllerTest do
   #         }
   #       })
 
-  #     assert redirected_to(conn) == Routes.user_session_path(conn, :new)
+  #     assert redirected_to(conn) == ~p"/users/log_in"
   #     refute get_session(conn, :user_token)
   #     assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "Password reset successfully"
   #     assert Accounts.get_user_by_email_and_password(user.email, "new valid password")

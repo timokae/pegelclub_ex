@@ -13,8 +13,8 @@
   <%= render "penalty_form.html", Map.merge(
     assigns,
     %{
-      action: Routes.match_score_path(@conn, :update, @score.match_id, @score),
-      cancel_link: Routes.live_path(@conn, PegelclubExWeb.MatchLive, @score.match_id)
+      action: ~p"/matches/#{@score.match_id}/scores/#{@score}",
+      cancel_link: ~p"/match_live/#{@score.match_id}"
     }
   ) %>
 
@@ -23,7 +23,7 @@
     <hr/>
 
     <%= link "Spieler entfernen",
-      to: Routes.match_score_path(@conn, :delete, @score.match_id, @score),
+      to: ~p"/matches/#{@score.match_id}/scores/#{@score}",
       method: :delete,
       data: [confirm: "Spieler wirklich entfernen?"],
       class: "button is-ghost has-text-danger"

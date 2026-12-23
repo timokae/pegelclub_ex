@@ -11,9 +11,9 @@
 
 <section class="content-container pt-6">
   <div class="is-flex is-justify-content-center is-flex-wrap-wrap has-gap-5">
-    <%= link "Gast hinzufügen", to: Routes.match_score_path(@socket, :new, @match), class: "button has-soft-shadow" %>
-    <%= link "Control Panel", to: Routes.live_path(@socket, PegelclubExWeb.ControlPanelLive, @match), class: "button has-soft-shadow" %>
-    <%= link "Match Teams", to: Routes.live_path(@socket, PegelclubExWeb.CreateTeamsLive, @match), class: "button has-soft-shadow" %>
+    <%= link "Gast hinzufügen", to: ~p"/matches/#{@match}/scores/new", class: "button has-soft-shadow" %>
+    <%= link "Control Panel", to: ~p"/control_panel_live/#{@match}", class: "button has-soft-shadow" %>
+    <%= link "Match Teams", to: ~p"/create_teams/#{@match}", class: "button has-soft-shadow" %>
   </div>
 
   <div class="mt-6 is-size-7">
@@ -79,7 +79,7 @@
   <hr/>
 
   <%= link "Spielstand löschen",
-    to: Routes.match_path(@socket, :delete, @match.id),
+    to: ~p"/matches/#{@match.id}",
     method: :delete,
     data: [confirm: "Spielstand wirklich entfernen?"],
     class: "button is-ghost has-text-danger"

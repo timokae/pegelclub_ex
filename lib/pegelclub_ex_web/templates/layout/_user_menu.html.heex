@@ -1,7 +1,7 @@
 <hr/>
 <%= if @current_user do %>
-    <%= link "Account", to: Routes.user_settings_path(@conn, :edit), class: "navbar-item" %>
-    <%= link "Log out", to: Routes.user_session_path(@conn, :delete), method: :delete, class: "navbar-item" %>
+    <%= link "Account", to: ~p"/users/settings", class: "navbar-item" %>
+    <%= link "Log out", to: ~p"/users/log_out", method: :delete, class: "navbar-item" %>
 <% else %>
-    <%= link "Log in", to: Routes.user_session_path(@conn, :new), class: "navbar-item" %>
+    <%= link "Log in", to: ~p"/users/log_in", class: "navbar-item" %>
 <% end %>

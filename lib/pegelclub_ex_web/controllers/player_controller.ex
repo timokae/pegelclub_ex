@@ -15,7 +15,7 @@ defmodule PegelclubExWeb.PlayerController do
   end
 
   def new(conn, _params) do
-    redirect_url = PegelclubExWeb.Router.Helpers.player_path(conn, :index)
+    redirect_url = ~p"/players"
     changeset = Game.change_player(%Player{}, %{})
     render(conn, "new.html", changeset: changeset, redirect_url: redirect_url)
   end
@@ -25,7 +25,7 @@ defmodule PegelclubExWeb.PlayerController do
       if params["redirect"] do
         URI.decode_www_form(params["redirect"])
       else
-        Routes.player_path(conn, :index)
+        ~p"/players"
       end
 
     case Game.create_player(player_params) do
@@ -54,7 +54,7 @@ defmodule PegelclubExWeb.PlayerController do
       {:ok, _player} ->
         conn
         |> put_flash(:info, "Spieler erfolgreich geupdated")
-        |> redirect(to: Routes.player_path(conn, :index))
+        |> redirect(to: ~p"/players")
 
       {:error, %Ecto.Changeset{} = changeset} ->
         render(conn, "edit.html", changeset: changeset)

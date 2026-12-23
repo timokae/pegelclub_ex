@@ -16,15 +16,15 @@
 
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
 
-    <link phx-track-static rel="stylesheet" href={Routes.static_path(@conn, "/assets/app.css")}/>
-    <script defer phx-track-static type="text/javascript" src={Routes.static_path(@conn, "/assets/app.js")}></script>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"}/>
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/app.js"}></script>
   </head>
   <body>
     <header>
       <nav class="navbar has-shadow" role="navigation" aria-label="main navigation">
         <div class="navbar-brand">
           <a class="navbar-item" href="/">
-            <img src={Routes.static_path(@conn, "/images/logo.png")} alt="Phoenix Framework Logo"/>
+            <img src={~p"/images/logo.png"} alt="Phoenix Framework Logo"/>
             <div class="ml-2">
               <p class="is-size-4 hast-text-weight-bold">Pegel<span class="is-size-5 has-text-weight-light">club</span></p>
 
@@ -43,9 +43,9 @@
             <%= if @current_user do %>
             <% end %>
 
-            <%= link "Regeln", to: Routes.page_path(@conn, :index), class: "navbar-item" %>
-            <%= link "Spieler", to: Routes.player_path(@conn, :index), class: "navbar-item" %>
-            <%= link "Spielstände", to: Routes.match_path(@conn, :index), class: "navbar-item" %>
+            <%= link "Regeln", to: ~p"/", class: "navbar-item" %>
+            <%= link "Spieler", to: ~p"/players", class: "navbar-item" %>
+            <%= link "Spielstände", to: ~p"/matches", class: "navbar-item" %>
 
           </div>
 

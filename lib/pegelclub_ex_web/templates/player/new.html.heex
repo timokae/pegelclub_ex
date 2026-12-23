@@ -10,7 +10,7 @@
   <%= render "form.html", Map.merge(
     assigns,
     %{
-      action: Routes.player_path(@conn, :create, redirect: @redirect_url),
+      action: ~p"/players?#{[redirect: @redirect_url]}",
       cancel_link: @redirect_url
     }
   ) %>
