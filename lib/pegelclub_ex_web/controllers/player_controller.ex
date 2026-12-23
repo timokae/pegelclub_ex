@@ -35,7 +35,7 @@ defmodule PegelclubExWeb.PlayerController do
         |> redirect(to: redirect_to)
 
       {:error, %Ecto.Changeset{} = changeset} ->
-        render(conn, "new.html", changeset: changeset, redirect: URI.encode_www_form(redirect_to))
+        render(conn, "new.html", changeset: changeset, redirect_url: URI.encode_www_form(redirect_to))
     end
   end
 
