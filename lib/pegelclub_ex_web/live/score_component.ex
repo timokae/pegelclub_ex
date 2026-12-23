@@ -30,13 +30,13 @@ defmodule PegelclubExWeb.ScoreComponent do
             </span>
           <% end %>
 
-          <%= if @match_stats[:score_totals][@score.id] == @match_stats.penalty_king do %>
+          <%= if @match_stats[:score_totals][@score.id] && @match_stats[:score_totals][@score.id] == @match_stats.penalty_king do %>
             <span class="icon">
               <i class="ri-fire-fill"></i>
             </span>
           <% end %>
 
-          <%= if @match_stats[:score_totals][@score.id] == @match_stats.penalty_saver do %>
+          <%= if @match_stats[:score_totals][@score.id] && @match_stats[:score_totals][@score.id] == @match_stats.penalty_saver do %>
             <span class="icon">
               <i class="ri-leaf-fill"></i>
             </span>

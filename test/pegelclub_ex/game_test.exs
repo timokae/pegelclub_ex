@@ -75,4 +75,36 @@ defmodule PegelclubEx.GameTest do
       assert %Ecto.Changeset{} = Game.change_score(score)
     end
   end
+
+  describe "match_stats/1" do
+    test "works when the match has no scores" do
+      {:ok, match} = Game.create_match(%{played_at: ~D[2020-10-01]})
+
+      stats = Game.match_stats(match)
+
+      assert stats.total == 0
+      assert stats.average == 0
+      assert stats.penalty_king == nil
+      assert stats.penalty_saver == nil
+    end
+
+    test "works when no player is present" do
+      {:ok, _} = Game.create_player(%{name: "Anna", guest: false})
+      {:ok, match} = Game.create_match_with_scores(%{"played_at" => "2020-10-01"})
+      match = PegelclubEx.Repo.preload(match, :scores)
+      for score <- match.scores, do: {:ok, _} = Game.update_score_penalties(score, %{is_present: false})
+
+      stats = Game.match_stats(Game.get_match!(match.id))
+
+      assert stats.score_totals == %{}
+      assert stats.average == 0
+      assert stats.scores_count == 1
+    end
+
+    test "all_match_stats/0 works with a match without present players" do
+      {:ok, _} = Game.create_match(%{played_at: ~D[2020-10-01]})
+
+      assert [_] = Map.values(Game.all_match_stats())
+    end
+  end
 end

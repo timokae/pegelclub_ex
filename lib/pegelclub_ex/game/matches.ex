@@ -75,16 +75,12 @@ defmodule PegelclubEx.Game.Matches do
       |> Map.values()
       |> Enum.sum()
 
-    present_scores = Enum.filter(match.scores, fn s -> s.is_present == true end)
-    average = match_total / Enum.count(present_scores)
+    present_count = Enum.count(match.scores, fn s -> s.is_present == true end)
+    average = if present_count > 0, do: match_total / present_count, else: 0
 
-    penalty_king = score_totals
-      |> Enum.max_by(fn {_id, total} -> total end)
-      |> Kernel.elem(1)
-
-    penalty_saver = score_totals
-      |> Enum.min_by(fn {_id, total} -> total end)
-      |> Kernel.elem(1)
+    # nil when no player is present
+    penalty_king = score_totals |> Map.values() |> Enum.max(fn -> nil end)
+    penalty_saver = score_totals |> Map.values() |> Enum.min(fn -> nil end)
 
     penalties_not_present =
       Enum.filter(match.scores, fn s -> s.is_present == false end)
