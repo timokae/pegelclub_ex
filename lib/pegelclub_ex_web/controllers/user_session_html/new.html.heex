@@ -1,0 +1,56 @@
+<section class="content-container pt-6">
+  <div class="box">
+
+    <h1 class="title">Log in</h1>
+
+    <.form for={@form} action={~p"/users/log_in"}>
+      <div :if={@error_message} class="alert alert-danger">
+        <p>{@error_message}</p>
+      </div>
+
+      <.input
+        field={@form[:email]}
+        type="email"
+        label="Email"
+        class="mt-3"
+        required="true"
+      />
+
+      <div class="field mt-3">
+        <label class="label" for={@form[:password].id}>Passwort</label>
+
+        <div class="control has-icons-right">
+          <input
+            type="password"
+            id={@form[:password].id}
+            name={@form[:password].name}
+            class="input"
+            required
+          />
+
+          <span
+            class="icon is-small is-right"
+            id="reveal-user-password"
+            style="pointer-events: initial"
+          >
+            <i class="ri-eye-fill"></i>
+          </span>
+        </div>
+
+        <.error :for={msg <- @form[:password].errors}>{translate_error(msg)}</.error>
+      </div>
+
+      <.input
+        field={@form[:remember_me]}
+        type="checkbox"
+        label="Eingeloggt bleiben"
+      />
+
+      <div>
+        <button type="submit" class="button is-primary">
+          Einloggen
+        </button>
+      </div>
+    </.form>
+  </div>
+</section>
