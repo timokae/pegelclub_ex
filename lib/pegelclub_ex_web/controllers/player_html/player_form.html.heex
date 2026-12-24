@@ -1,0 +1,32 @@
+<.form for={@form} action={@action}>
+  <input type="hidden" name={@form[:redirect].name} value={@cancel_link} />
+
+  <div :if={@form.source.action} class="alert alert-danger">
+    <p>Oops, something went wrong! Please check the errors below.</p>
+  </div>
+
+  <.input
+    field={@form[:name]}
+    label="Name"
+    class="mt-5"
+  />
+
+  <.input
+    field={@form[:guest]}
+    type="checkbox"
+    label="Spieler ist Gast"
+    class="mt-5"
+  />
+
+  <.input
+    field={@form[:active]}
+    type="checkbox"
+    label="Spieler ist aktiv"
+    class="mt-5"
+  />
+
+  <div class="is-flex has-gap-3 is-justify-content-end">
+    <.link href={URI.decode_www_form(@cancel_link)} class="button is-ghost">Zurück</.link>
+    <button type="submit" class="button is-primary">Speichern</button>
+  </div>
+</.form>

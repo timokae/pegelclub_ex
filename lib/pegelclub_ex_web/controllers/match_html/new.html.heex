@@ -1,6 +1,5 @@
 <section class="content-container pt-4">
   <h1 class="title">Neues Spiel</h1>
 
-  <%= render "form.html", Map.put(assigns, :action, ~p"/matches") %>
+  <.match_form form={to_form(@changeset)} action={~p"/matches"} />
 </section>
-

@@ -1,0 +1,53 @@
+<section class="hero is-primary is-small">
+  <div class="hero-body">
+    <p class="title">
+      Übersicht
+    </p>
+  </div>
+</section>
+
+<section class="content-container pt-4">
+
+  <div class="is-flex is-justify-content-center has-gap-6">
+    <.link href={~p"/matches/new"} class="button is-primary">
+      Neues Spiel
+    </.link>
+  </div>
+
+  <div class="table-container mt-6">
+    <table class="table is-striped mx-auto">
+      <thead>
+        <tr>
+          <th class="is-white-space-nowrap">Datum</th>
+          <th class="is-white-space-nowrap">Einnahmen</th>
+          <th class="is-white-space-nowrap">Durchschnitt</th>
+          <th class="is-white-space-nowrap">Pudelkönig:in</th>
+          <th class="is-white-space-nowrap">Bezahlt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr :for={match <- @matches} >
+          <td class="is-white-space-nowrap">
+            <.link href={~p"/match_live/#{match.id}"}>
+              {date_format(match.played_at)}
+            </.link>
+          </td>
+          <td class="has-text-right is-white-space-nowrap">
+            {currency_format(@stats[match.id][:total] + @stats[match.id][:penalties_not_present])}
+          </td>
+          <td class="has-text-right is-white-space-nowrap">
+            {currency_format @stats[match.id][:average]}
+          </td>
+          <td class="has-text-right is-white-space-nowrap">
+            {@stats[match.id][:pudel_king_value]}
+          </td>
+          <td class="has-text-right is-white-space-nowrap">
+            {@stats[match.id][:paid_count]}
+            /
+            {@stats[match.id][:scores_count]}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

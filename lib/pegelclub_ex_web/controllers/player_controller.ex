@@ -4,20 +4,21 @@ defmodule PegelclubExWeb.PlayerController do
   alias PegelclubEx.Game
   alias PegelclubEx.Game.Player
 
+  plug :put_view, html: PegelclubExWeb.PlayerHTML
+
   def index(conn, _params) do
-    players = Game.list_players()
-    render(conn, "index.html", players: players)
+    render(conn, :index, players: Game.list_players())
   end
 
   def new(conn, %{"redirect" => redirect_url}) do
     changeset = Game.change_player(%Player{}, %{})
-    render(conn, "new.html", changeset: changeset, redirect_url: redirect_url)
+    render(conn, :new, changeset: changeset, redirect_url: redirect_url)
   end
 
   def new(conn, _params) do
     redirect_url = ~p"/players"
     changeset = Game.change_player(%Player{}, %{})
-    render(conn, "new.html", changeset: changeset, redirect_url: redirect_url)
+    render(conn, :new, changeset: changeset, redirect_url: redirect_url)
   end
 
   def create(conn, %{"player" => player_params} = params) do
@@ -35,7 +36,10 @@ defmodule PegelclubExWeb.PlayerController do
         |> redirect(to: redirect_to)
 
       {:error, %Ecto.Changeset{} = changeset} ->
-        render(conn, "new.html", changeset: changeset, redirect_url: URI.encode_www_form(redirect_to))
+        render(conn, :new,
+          changeset: changeset,
+          redirect_url: URI.encode_www_form(redirect_to)
+        )
     end
   end
 
@@ -44,7 +48,7 @@ defmodule PegelclubExWeb.PlayerController do
       Game.get_player!(id)
       |> Game.change_player(%{})
 
-    render(conn, "edit.html", changeset: changeset)
+    render(conn, :edit, changeset: changeset)
   end
 
   def update(conn, %{"id" => id, "player" => player_params}) do
@@ -57,7 +61,7 @@ defmodule PegelclubExWeb.PlayerController do
         |> redirect(to: ~p"/players")
 
       {:error, %Ecto.Changeset{} = changeset} ->
-        render(conn, "edit.html", changeset: changeset)
+        render(conn, :edit, changeset: changeset)
     end
   end
 end

@@ -47,6 +47,15 @@ defmodule PegelclubExWeb do
     end
   end
 
+  def html do
+    quote do
+      use Phoenix.Component
+      import Phoenix.Controller, only: [get_csrf_token: 0, view_module: 1, view_template: 1]
+
+      unquote(html_helpers())
+    end
+  end
+
   def live_view do
     quote do
       use Phoenix.LiveView,
@@ -111,6 +120,17 @@ defmodule PegelclubExWeb do
 
       import PegelclubExWeb.Helpers
 
+      unquote(verified_routes())
+    end
+  end
+
+  defp html_helpers do
+    quote do
+      use Gettext, backend: PegelclubExWeb.Gettext
+      import Phoenix.HTML
+      import PegelclubExWeb.CoreComponents
+      import PegelclubExWeb.Helpers
+      alias Phoenix.LiveView.JS
       unquote(verified_routes())
     end
   end

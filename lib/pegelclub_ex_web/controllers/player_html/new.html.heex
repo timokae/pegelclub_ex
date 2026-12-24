@@ -7,11 +7,9 @@
 </section>
 
 <section class="content-container pt-4">
-  <%= render "form.html", Map.merge(
-    assigns,
-    %{
-      action: ~p"/players?#{[redirect: @redirect_url]}",
-      cancel_link: @redirect_url
-    }
-  ) %>
+  <.player_form
+    form={to_form(@changeset)}
+    action={~p"/players?#{[redirect: @redirect_url]}"}
+    cancel_link={@redirect_url}
+  />
 </section>

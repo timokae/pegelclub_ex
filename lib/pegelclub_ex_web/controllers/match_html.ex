@@ -1,5 +1,12 @@
-defmodule PegelclubExWeb.MatchView do
-  use PegelclubExWeb, :view
+defmodule PegelclubExWeb.MatchHTML do
+  use PegelclubExWeb, :html
+
+  embed_templates "match_html/*"
+
+  attr :form, Phoenix.HTML.Form, required: true
+  attr :action, :string, required: true
+
+  def match_form(assigns)
 
   def player_symbol(score) do
     if score.is_present do

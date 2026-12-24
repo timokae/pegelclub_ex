@@ -1,0 +1,30 @@
+<section class="hero is-primary is-small">
+  <div class="hero-body">
+    <p class="title">
+      Spieler
+    </p>
+  </div>
+</section>
+
+<section class="content-container pt-6">
+  <.link href={~p"/players/new"} class="button is-rounded mt-5">
+    Spieler anlegen
+  </.link>
+
+  <table class="table mt-5">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Stammspieler</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr :for={player <- @players}>
+          <td><.link href={~p"/players/#{player}/edit"}>{player.name}</.link></td>
+          <td>{player_type(player)}</td>
+          <td>{if player.active, do: "Aktiv", else: "Inaktiv"}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
