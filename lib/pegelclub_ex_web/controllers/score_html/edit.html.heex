@@ -1,0 +1,32 @@
+<section class="hero is-primary is-small">
+  <div class="hero-body">
+    <p class="title">
+      {title(@score.player.name)}
+    </p>
+    <p class="subtitle">
+      Spielstand
+    </p>
+  </div>
+</section>
+
+<section class="content-container pt-6">
+  <.penalty_form
+    form={to_form(@changeset)}
+    action={~p"/matches/#{@score.match_id}/scores/#{@score}"}
+    cancel_link={~p"/match_live/#{@score.match_id}"}
+  />
+
+
+  <%= if @score.player.guest do %>
+    <hr/>
+
+    <.link
+      href={~p"/matches/#{@score.match_id}/scores/#{@score}"}
+      method="delete"
+      data-confirm="Spieler wirklich entfernen?"
+      class="button is-ghost has-text-danger"
+    >
+      Spieler entfernen
+    </.link>
+  <% end %>
+</section>

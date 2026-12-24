@@ -1,0 +1,51 @@
+<section class="hero is-primary is-small">
+  <div class="hero-body">
+    <p class="title">
+      Spieler hinzufügen
+    </p>
+  </div>
+</section>
+
+<section class="content-container pt-6">
+  <.form :let={f} for={to_form(@changeset)} action={~p"/matches/#{@match}/scores"}>
+    <input
+      type="hidden"
+      name={f[:match_id].name}
+      value={f[:match_id].value}
+    />
+
+    <div class="is-flex mt-3">
+      <div class="select">
+        <select
+          id={f[:player_id].id}
+          name={f[:player_id].name}
+          disabled={Enum.empty?(@guests)}
+        >
+          {Phoenix.HTML.Form.options_for_select(
+            guest_select_options(@guests),
+            f[:player_id].value
+          )}
+        </select>
+      </div>
+
+      <button type="submit" class="button is-primary ml-3" disabled={Enum.empty?(@guests)}>
+        Gast hinzufügen
+      </button>
+    </div>
+
+  </.form>
+
+  <hr class="my-5"/>
+
+  <.link  href={~p"/players/new?#{[redirect: URI.encode_www_form(~p"/matches/#{@match.id}/scores/new")]}"}>
+    Neuen Spieler erstellen
+  </.link>
+
+  <hr class="my-5"/>
+
+  <span>
+    <.link href={~p"/match_live/#{@match.id}"}>
+      Zurück
+    </.link>
+  </span>
+</section>

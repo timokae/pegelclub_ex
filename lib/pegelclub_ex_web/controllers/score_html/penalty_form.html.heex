@@ -1,0 +1,142 @@
+<.form for={@form} action={@action}>
+  <div :if={@form.source.action} class="alert alert-danger">
+    <p>Oops, something went wrong! Please check the errors below.</p>
+  </div>
+
+  <div class="penalty-wrapper">
+    <.input
+      field={@form[:has_payed]}
+      type="checkbox"
+      label="Spieler hat bezahlt"
+      class="mt-5"
+      tabindex="0"
+    />
+
+    <hr/>
+
+    <.penalty_input
+      field={@form[:penalty_pudel]}
+      type="number"
+      label="Pudel"
+      class="mt-5"
+      tabindex="1"
+      min="0"
+    />
+
+
+    <.penalty_input
+      field={@form[:penalty_25]}
+      type="number"
+      label="0.25 €"
+      class="mt-5"
+      tabindex="2"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:penalty_50]}
+      type="number"
+      label="0.50 €"
+      class="mt-5"
+      tabindex="3"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:penalty_75]}
+      type="number"
+      label="0.75 €"
+      class="mt-5"
+      tabindex="4"
+      min="0"
+    />
+
+
+    <.penalty_input
+      field={@form[:penalty_100]}
+      type="number"
+      label="1.00 €"
+      class="mt-5"
+      tabindex="5"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:penalty_125]}
+      type="number"
+      label="1.25 €"
+      class="mt-5"
+      tabindex="6"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:penalty_150]}
+      type="number"
+      label="1.50 €"
+      class="mt-5"
+      tabindex="7"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:penalty_175]}
+      type="number"
+      label="1.75 €"
+      class="mt-5"
+      tabindex="8"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:penalty_500]}
+      type="number"
+      label="5.00 €"
+      class="mt-5"
+      tabindex="9"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:delay]}
+      type="number"
+      label="Verspätung (in Minuten)"
+      class="mt-5"
+      tabindex="10"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:early_leave]}
+      type="number"
+      label="Früher gehen (in Minuten)"
+      class="mt-5"
+      tabindex="11"
+      min="0"
+    />
+
+    <.penalty_input
+      field={@form[:other]}
+      type="number"
+      label="Sonstiges (in Euro)"
+      class="mt-5"
+      tabindex="12"
+      min="0"
+    />
+
+    <.input
+      field={@form[:is_present]}
+      type="checkbox"
+      label="Spieler ist anwesend"
+      class="mt-5"
+    />
+
+    <div class="is-flex has-gap-3 is-justify-content-end">
+      <.link href={@cancel_link} class="button is-ghost">
+        Zurück
+      </.link>
+
+      <button type="submit" class="button is-primary">Speichern</button>
+    </div>
+  </div>
+</.form>
