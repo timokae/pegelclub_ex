@@ -1,7 +1,0 @@
-<hr/>
-<%= if @current_user do %>
-    <%= link "Account", to: ~p"/users/settings", class: "navbar-item" %>
-    <%= link "Log out", to: ~p"/users/log_out", method: :delete, class: "navbar-item" %>
-<% else %>
-    <%= link "Log in", to: ~p"/users/log_in", class: "navbar-item" %>
-<% end %>

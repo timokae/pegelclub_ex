@@ -34,8 +34,8 @@ defmodule PegelclubExWeb.UserSessionControllerTest do
       # Now do a logged in request and assert on the menu
       conn = get(conn, "/")
       response = html_response(conn, 200)
-      assert response =~ "Account</a>"
-      assert response =~ "Log out</a>"
+      assert response =~ ~s(href="/users/settings")
+      assert response =~ ~s(href="/users/log_out")
     end
 
     test "logs the user in with remember me", %{conn: conn, user: user} do

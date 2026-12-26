@@ -23,7 +23,7 @@ defmodule PegelclubExWeb do
     quote do
       use Phoenix.Controller,
         formats: [html: "View", json: "View"],
-        layouts: [html: {PegelclubExWeb.LayoutView, :app}]
+        layouts: [html: {PegelclubExWeb.Layouts, :app}]
 
       import Plug.Conn
       use Gettext, backend: PegelclubExWeb.Gettext
@@ -59,7 +59,7 @@ defmodule PegelclubExWeb do
   def live_view do
     quote do
       use Phoenix.LiveView,
-        layout: {PegelclubExWeb.LayoutView, :live}
+        layout: {PegelclubExWeb.Layouts, :live}
 
       alias Phoenix.LiveView.JS
 

@@ -4,10 +4,10 @@
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <meta name="csrf-token" content={csrf_token_value()}>
+    <meta name="csrf-token" content={get_csrf_token()}>
 
     <.live_title suffix="">
-      <%= assigns[:page_title] || "Pegelclub" %>
+      {assigns[:page_title] || "Pegelclub"}
     </.live_title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,9 @@
           <a class="navbar-item" href="/">
             <img src={~p"/images/logo.png"} alt="Pegelclub Logo"/>
             <div class="ml-2">
-              <p class="is-size-4">Pegel<span class="is-size-5 has-text-weight-light">club</span></p>
-
+              <p class="is-size-4">
+                Pegel<span class="is-size-5 has-text-weight-light">club</span>
+              </p>
             </div>
           </a>
 
@@ -41,23 +42,26 @@
 
         <div id="navbarBasicExample" class="navbar-menu">
           <div class="navbar-start">
-            <%= if @current_user do %>
-            <% end %>
-
-            <%= link "Regeln", to: ~p"/", class: "navbar-item" %>
-            <%= link "Spieler", to: ~p"/players", class: "navbar-item" %>
-            <%= link "Spielstände", to: ~p"/matches", class: "navbar-item" %>
+            <.link href={~p"/"} class="navbar-item">
+              Regeln
+            </.link>
+            <.link href={~p"/players"} class="navbar-item">
+              Spieler
+            </.link>
+            <.link href={~p"/matches"} class="navbar-item">
+              Spielstände
+            </.link>
 
           </div>
 
           <div class="navbar-end">
-            <%= render "_user_menu.html", assigns %>
+            <.user_menu current_user={@current_user} />
           </div>
         </div>
       </nav>
     </header>
     <section class="container is-fullhd page-container">
-      <%= @inner_content %>
+      {@inner_content}
     </section>
   </body>
 </html>

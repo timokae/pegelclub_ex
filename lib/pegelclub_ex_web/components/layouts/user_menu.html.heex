@@ -1,0 +1,25 @@
+<hr/>
+<.link
+  :if={@current_user}
+  href={~p"/users/settings"}
+  class="navbar-item"
+>
+  Account
+</.link>
+
+<.link
+  :if={@current_user}
+  href={~p"/users/log_out"}
+  method="delete"
+  class="navbar-item"
+>
+  Log out
+</.link>
+
+<.link
+  :if={!@current_user}
+  href={~p"/users/log_in"}
+  class="navbar-item"
+>
+  Log in
+</.link>
