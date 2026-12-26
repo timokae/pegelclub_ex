@@ -4,8 +4,6 @@ defmodule PegelclubExWeb.ScoreController do
   alias PegelclubEx.{Game, Repo}
   alias PegelclubEx.Game.{Score}
 
-  plug :put_view, html: PegelclubExWeb.ScoreHTML
-
   def new(conn, %{"match_id" => match_id}) do
     match = Game.get_match!(match_id)
     addable_guests = Game.list_addable_guests(match)

@@ -4,8 +4,6 @@ defmodule PegelclubExWeb.UserSessionController do
   alias PegelclubEx.Accounts
   alias PegelclubExWeb.UserAuth
 
-  plug :put_view, html: PegelclubExWeb.UserSessionHTML
-
   def new(conn, _params) do
     form = Phoenix.Component.to_form(%{}, as: :user)
     render(conn, :new, form: form, error_message: nil)

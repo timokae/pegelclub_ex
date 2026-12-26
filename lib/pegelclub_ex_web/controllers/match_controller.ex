@@ -4,8 +4,6 @@ defmodule PegelclubExWeb.MatchController do
   alias PegelclubEx.{Game, Repo}
   alias PegelclubEx.Game.{Match}
 
-  plug :put_view, html: PegelclubExWeb.MatchHTML
-
   def index(conn, _params) do
     matches = Game.list_matches()
     stats = Game.all_match_stats()

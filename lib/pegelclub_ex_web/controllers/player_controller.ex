@@ -4,8 +4,6 @@ defmodule PegelclubExWeb.PlayerController do
   alias PegelclubEx.Game
   alias PegelclubEx.Game.Player
 
-  plug :put_view, html: PegelclubExWeb.PlayerHTML
-
   def index(conn, _params) do
     render(conn, :index, players: Game.list_players())
   end

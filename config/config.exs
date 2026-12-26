@@ -13,7 +13,10 @@ config :pegelclub_ex,
 # Configures the endpoint
 config :pegelclub_ex, PegelclubExWeb.Endpoint,
   url: [host: "localhost"],
-  render_errors: [view: PegelclubExWeb.ErrorView, accepts: ~w(html json), layout: false],
+  render_errors: [
+    formats: [html: PegelclubExWeb.ErrorHTML, json: PegelclubExWeb.ErrorJSON],
+    layout: false
+  ],
   pubsub_server: PegelclubEx.PubSub,
   live_view: [signing_salt: "YU1SG0AB"]
 

@@ -4,7 +4,6 @@ defmodule PegelclubExWeb.UserSettingsController do
   alias PegelclubEx.Accounts
   alias PegelclubExWeb.UserAuth
 
-  plug :put_view, html: PegelclubExWeb.UserSettingsHTML
   plug :assign_email_and_password_changesets
 
   def edit(conn, _params) do

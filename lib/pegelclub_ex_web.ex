@@ -22,7 +22,7 @@ defmodule PegelclubExWeb do
   def controller do
     quote do
       use Phoenix.Controller,
-        formats: [html: "View", json: "View"],
+        formats: [:html, :json],
         layouts: [html: {PegelclubExWeb.Layouts, :app}]
 
       import Plug.Conn
@@ -115,7 +115,6 @@ defmodule PegelclubExWeb do
       # Import basic rendering functionality (render, render_layout, etc)
       import Phoenix.View
 
-      import PegelclubExWeb.ErrorHelpers
       use Gettext, backend: PegelclubExWeb.Gettext
 
       import PegelclubExWeb.Helpers
