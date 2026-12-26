@@ -3,16 +3,12 @@ defmodule PegelclubExWeb.UserSettingsController do
 
   alias PegelclubEx.Accounts
   alias PegelclubExWeb.UserAuth
-  alias PegelclubEx.Repo
 
+  plug :put_view, html: PegelclubExWeb.UserSettingsHTML
   plug :assign_email_and_password_changesets
 
-  def index(conn, _params) do
-    render(conn, "index.html", users: Repo.all(Accounts.User))
-  end
-
   def edit(conn, _params) do
-    render(conn, "edit.html")
+    render(conn, :edit)
   end
 
   def update(conn, %{"action" => "update_email"} = params) do
@@ -35,7 +31,7 @@ defmodule PegelclubExWeb.UserSettingsController do
         |> redirect(to: ~p"/users/settings")
 
       {:error, changeset} ->
-        render(conn, "edit.html", email_changeset: changeset)
+        render(conn, :edit, email_changeset: changeset)
     end
   end
 
@@ -51,7 +47,7 @@ defmodule PegelclubExWeb.UserSettingsController do
         |> UserAuth.log_in_user(user)
 
       {:error, changeset} ->
-        render(conn, "edit.html", password_changeset: changeset)
+        render(conn, :edit, password_changeset: changeset)
     end
   end
 

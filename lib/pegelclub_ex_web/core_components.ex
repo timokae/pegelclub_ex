@@ -34,7 +34,14 @@ defmodule PegelclubExWeb.CoreComponents do
       <label :if={@label} class="label" for={@field.id}>{@label}</label>
       <div class="control">
         <input type={@type} id={@field.id} name={@field.name}
-          value={Phoenix.HTML.Form.normalize_value(@type, @field.value)} class="input" {@rest} />
+          value={
+            if @type != "password",
+              do: Phoenix.HTML.Form.normalize_value(@type, @field.value),
+              else: nil
+          }
+          class="input"
+          {@rest}
+        />
       </div>
       <.error :for={msg <- @field.errors}>{translate_error(msg)}</.error>
     </div>

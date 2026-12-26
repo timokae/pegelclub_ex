@@ -1,0 +1,115 @@
+<section class="hero is-primary is-small">
+  <div class="hero-body">
+    <p class="title">
+      Account bearbeiten
+    </p>
+  </div>
+</section>
+
+
+<section class="content-container pt-6">
+  <h3 class="is-size-5">Email ändern</h3>
+
+  <.form
+    :let={f}
+    for={to_form(@email_changeset)}
+    action={~p"/users/settings"}
+    id="update_email"
+  >
+    <div :if={@email_changeset.action} class="alert alert-danger">
+      <p>Oops, something went wrong! Please check the errors below.</p>
+    </div>
+
+    <input type="hidden" name="action" value="update_email" />
+
+    <.input
+      field={f[:email]}
+      type="email"
+      label="Email"
+      required
+    />
+
+    <div class="field">
+      <label class="label" for="current_password_for_email">
+        Aktuelles Passwort
+      </label>
+
+      <div class="control">
+        <input
+          type="password"
+          name="current_password"
+          id="current_password_for_email"
+          class="input"
+          required
+        />
+
+      </div>
+      <.error :for={msg <- f[:current_password].errors}>
+        {translate_error(msg)}
+      </.error>
+    </div>
+
+    <div>
+      <button type="submit" class="button is-primary">
+        Email ändern
+      </button>
+    </div>
+  </.form>
+
+  <hr/>
+
+  <h3 class="is-size-5">Passwort ändern</h3>
+
+  <.form
+    :let={f}
+    for={to_form(@password_changeset)}
+    action={~p"/users/settings"}
+    id="update_password"
+  >
+    <div :if={@password_changeset.action} class="alert alert-danger">
+      <p>Oops, something went wrong! Please check the errors below.</p>
+    </div>
+
+    <input type="hidden" name="action" value="update_password" />
+
+    <.input
+      field={f[:password]}
+      type="password"
+      label="Neues Passwort"
+      required
+    />
+
+    <.input
+      field={f[:password_confirmation]}
+      type="password"
+      label="Neues Passwort bestätigen"
+      required
+    />
+
+    <div class="field">
+      <label class="label" for="current_password">
+        Aktuelles Passwort
+      </label>
+
+      <div class="control">
+        <input
+          type="password"
+          name="current_password"
+          id="current_password"
+          class="input"
+          required
+        />
+
+      </div>
+      <.error :for={msg <- f[:current_password].errors}>
+        {translate_error(msg)}
+      </.error>
+    </div>
+
+    <div>
+      <button type="submit" class="button is-primary">
+        Passwort ändern
+      </button>
+    </div>
+  </.form>
+</section>
