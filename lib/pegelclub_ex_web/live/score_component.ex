@@ -1,10 +1,5 @@
 defmodule PegelclubExWeb.ScoreComponent do
-  use Phoenix.Component
-
-  import PegelclubExWeb.Helpers
-
-  use PegelclubExWeb, :verified_routes
-  alias Phoenix.LiveView.JS
+  use PegelclubExWeb, :html
 
   attr :score, :map, required: true
   attr :match_stats, :map, required: true

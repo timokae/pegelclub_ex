@@ -6,7 +6,7 @@ defmodule PegelclubExWeb do
   This can be used in your application as:
 
       use PegelclubExWeb, :controller
-      use PegelclubExWeb, :view
+      use PegelclubExWeb, :html
 
   The definitions below will be executed for every view,
   controller, etc, so keep them short and clean, focused
@@ -32,25 +32,10 @@ defmodule PegelclubExWeb do
     end
   end
 
-  def view do
-    quote do
-      use Phoenix.View,
-        root: "lib/pegelclub_ex_web/templates",
-        namespace: PegelclubExWeb
-
-      # Import convenience functions from controllers
-      import Phoenix.Controller,
-        only: [view_module: 1, view_template: 1]
-
-      # Include shared imports and aliases for views
-      unquote(view_helpers())
-    end
-  end
-
   def html do
     quote do
       use Phoenix.Component
-      import Phoenix.Controller, only: [get_csrf_token: 0, view_module: 1, view_template: 1]
+      import Phoenix.Controller, only: [get_csrf_token: 0]
 
       unquote(html_helpers())
     end
@@ -61,27 +46,7 @@ defmodule PegelclubExWeb do
       use Phoenix.LiveView,
         layout: {PegelclubExWeb.Layouts, :live}
 
-      alias Phoenix.LiveView.JS
-
-      unquote(view_helpers())
-    end
-  end
-
-  def live_component do
-    quote do
-      use Phoenix.LiveComponent
-
-      alias Phoenix.LiveView.JS
-
-      unquote(view_helpers())
-    end
-  end
-
-  def component do
-    quote do
-      use Phoenix.Component
-
-      unquote(view_helpers())
+      unquote(html_helpers())
     end
   end
 
@@ -102,34 +67,15 @@ defmodule PegelclubExWeb do
     end
   end
 
-  defp view_helpers do
-    quote do
-      # Use all HTML functionality (forms, tags, etc)
-      import Phoenix.HTML
-      import Phoenix.HTML.Form
-      use PhoenixHTMLHelpers
-
-      # Import LiveView and .heex helpers (live_render, live_patch, <.form>, etc)
-      import Phoenix.Component
-
-      # Import basic rendering functionality (render, render_layout, etc)
-      import Phoenix.View
-
-      use Gettext, backend: PegelclubExWeb.Gettext
-
-      import PegelclubExWeb.Helpers
-
-      unquote(verified_routes())
-    end
-  end
-
   defp html_helpers do
     quote do
       use Gettext, backend: PegelclubExWeb.Gettext
       import Phoenix.HTML
       import PegelclubExWeb.CoreComponents
       import PegelclubExWeb.Helpers
+
       alias Phoenix.LiveView.JS
+
       unquote(verified_routes())
     end
   end
