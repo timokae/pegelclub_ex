@@ -4,6 +4,18 @@ defmodule PegelclubEx.Game.Scores do
   alias PegelclubEx.Repo
   alias PegelclubEx.Game.{Players, Score}
 
+  @penalties [
+    :penalty_pudel,
+    :penalty_25,
+    :penalty_50,
+    :penalty_75,
+    :penalty_100,
+    :penalty_125,
+    :penalty_150,
+    :penalty_175,
+    :penalty_500
+  ]
+
   @delay_limit 1_000
   @early_leave_limit 1_000
 
@@ -19,6 +31,8 @@ defmodule PegelclubEx.Game.Scores do
   @penalty_150 150
   @penalty_175 175
   @penalty_500 500
+
+  def parse_penalty(value), do: Enum.find(@penalties, &(Atom.to_string(&1) == value))
 
   def list do
     Repo.all(Score)
@@ -47,7 +61,7 @@ defmodule PegelclubEx.Game.Scores do
     |> broadcast(:score_updated)
   end
 
-  def increase_penalty(%Score{} = score, penalty) do
+  def increase_penalty(%Score{} = score, penalty) when penalty in @penalties do
     query = from(s in Score, where: s.id == ^score.id, select: s)
 
     case Repo.update_all(query, inc: [{penalty, 1}]) do
@@ -60,7 +74,7 @@ defmodule PegelclubEx.Game.Scores do
     end
   end
 
-  def decrease_penalty(%Score{} = score, penalty) do
+  def decrease_penalty(%Score{} = score, penalty) when penalty in @penalties do
     query =
       from(
         s in Score,
@@ -127,7 +141,7 @@ defmodule PegelclubEx.Game.Scores do
     end
   end
 
-  def total(score, pudel_king_value) do
+  def total(%Score{} = score, pudel_king_value) do
     penalty_sum(score, pudel_king_value) + Players.starting_fee(score.player)
   end
 

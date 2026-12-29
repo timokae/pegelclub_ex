@@ -7,12 +7,12 @@
 </section>
 
 <section class="content-container pt-3">
-  <%= link to: ~p"/match_live/#{@match.id}", class: "button is-ghost" do %>
+  <.link href={~p"/match_live/#{@match.id}"} class="button is-ghost">
     <span class="icon">
       <i class="ri-arrow-left-line"></i>
     </span>
     <span>Zurück</span>
-  <% end %>
+  </.link>
 
   <div class="columns is-multiline is-mobile name-selector mb-0 px-1 mt-5">
     <%= for {_, player} <- @players do %>

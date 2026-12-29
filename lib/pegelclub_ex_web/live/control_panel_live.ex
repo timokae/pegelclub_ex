@@ -9,47 +9,63 @@ defmodule PegelclubExWeb.ControlPanelLive do
     match = Game.get_match!(id)
     scores = Game.match_scores_sorted_by_name(match)
 
-    feed_items = Enum.map(
-      Game.ControlPanelServer.get_feed(match.id),
-      fn item -> %{
-        id: item.id,
-        message: generate_message(item.penalty, item.score),
-        penalty: item.penalty,
-        score_id: item.score.id,
-        created_at: item.created_at
-      }
-      end
-    )
+    feed_items =
+      Enum.map(
+        Game.ControlPanelServer.get_feed(match.id),
+        fn item ->
+          %{
+            id: item.id,
+            message: generate_message(item.penalty, item.score),
+            penalty: item.penalty,
+            score_id: item.score.id,
+            created_at: item.created_at
+          }
+        end
+      )
 
-    socket = assign(
-      socket,
-      match: match,
-      scores: scores,
-      feed_items: feed_items,
-      selected_score: nil,
-      selected_penalty: nil
-    )
+    socket =
+      assign(
+        socket,
+        match: match,
+        scores: scores,
+        feed_items: feed_items,
+        selected_score: nil,
+        selected_penalty: nil
+      )
 
     {:ok, socket}
   end
 
   # INFO HANDLER
-  def handle_info({:feed_item_added, %{:id => id, :score => score, :penalty => penalty, created_at: created_at}}, socket) do
-    if (score.match_id != socket.assigns.match.id), do: {:noreply, socket}
-
+  def handle_info(
+        {:feed_item_added,
+         %{:id => id, :score => score, :penalty => penalty, created_at: created_at}},
+        socket
+      ) do
     message = generate_message(penalty, score)
 
-    socket = update(socket, :feed_items, fn feed_items ->
-      [ %{id: id, message: message, penalty: penalty, score_id: score.id, created_at: created_at} | feed_items ]
-    end)
+    socket =
+      update(socket, :feed_items, fn feed_items ->
+        [
+          %{
+            id: id,
+            message: message,
+            penalty: penalty,
+            score_id: score.id,
+            created_at: created_at
+          }
+          | feed_items
+        ]
+      end)
 
     {:noreply, socket}
   end
 
   def handle_info({:feed_item_removed, id}, socket) do
-    socket = update(socket, :feed_items, fn feed_items ->
-      Enum.filter(feed_items, fn m -> m[:id] != id end)
-    end)
+    socket =
+      update(socket, :feed_items, fn feed_items ->
+        Enum.filter(feed_items, fn m -> m[:id] != id end)
+      end)
 
     {:noreply, socket}
   end
@@ -70,19 +86,24 @@ defmodule PegelclubExWeb.ControlPanelLive do
         socket
       end
 
-      {:noreply, socket}
-    end
+    {:noreply, socket}
+  end
 
-    def handle_info(_, socket) do
-      {:noreply, socket}
-    end
+  def handle_info(_, socket) do
+    {:noreply, socket}
+  end
 
   # EVENT HANDLER
-  def handle_event("decrement", %{"item-id" => item_id, "penalty" => penalty, "score-id" => score_id}, socket) do
-    score = Game.get_score!(score_id)
-    Game.decrease_penalty(score, String.to_atom(penalty))
-
-    Game.ControlPanelServer.remove_item(score.match_id, item_id)
+  def handle_event(
+        "decrement",
+        %{"item-id" => item_id, "penalty" => penalty, "score-id" => score_id},
+        socket
+      ) do
+    if penalty = Game.Scores.parse_penalty(penalty) do
+      score = Game.get_score!(score_id)
+      Game.decrease_penalty(score, penalty)
+      Game.ControlPanelServer.remove_item(score.match_id, item_id)
+    end
 
     {:noreply, socket}
   end
@@ -96,7 +117,7 @@ defmodule PegelclubExWeb.ControlPanelLive do
   end
 
   def handle_event("select-penalty", %{"value" => penalty}, socket) do
-    socket = assign(socket, :selected_penalty, String.to_atom(penalty))
+    socket = assign(socket, :selected_penalty, Game.Scores.parse_penalty(penalty))
 
     Process.send(self(), :selection_change, [])
 
@@ -121,7 +142,7 @@ defmodule PegelclubExWeb.ControlPanelLive do
       penalty_150: "1.50 €",
       penalty_175: "1.75 €",
       penalty_500: "5.00 €",
-      penalty_pudel: "Pudel",
+      penalty_pudel: "Pudel"
     }
     |> Map.get(penalty)
   end

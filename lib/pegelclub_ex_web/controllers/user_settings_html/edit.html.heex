@@ -11,19 +11,18 @@
   <h3 class="is-size-5">Email ändern</h3>
 
   <.form
-    :let={f}
-    for={to_form(@email_changeset)}
+    for={@email_form}
     action={~p"/users/settings"}
     id="update_email"
   >
-    <div :if={@email_changeset.action} class="alert alert-danger">
+    <div :if={@email_form.action} class="alert alert-danger">
       <p>Oops, something went wrong! Please check the errors below.</p>
     </div>
 
     <input type="hidden" name="action" value="update_email" />
 
     <.input
-      field={f[:email]}
+      field={@email_form[:email]}
       type="email"
       label="Email"
       required
@@ -44,7 +43,7 @@
         />
 
       </div>
-      <.error :for={msg <- f[:current_password].errors}>
+      <.error :for={msg <- @email_form[:current_password].errors}>
         {translate_error(msg)}
       </.error>
     </div>
@@ -61,26 +60,25 @@
   <h3 class="is-size-5">Passwort ändern</h3>
 
   <.form
-    :let={f}
-    for={to_form(@password_changeset)}
+    for={@password_form}
     action={~p"/users/settings"}
     id="update_password"
   >
-    <div :if={@password_changeset.action} class="alert alert-danger">
+    <div :if={@password_form.action} class="alert alert-danger">
       <p>Oops, something went wrong! Please check the errors below.</p>
     </div>
 
     <input type="hidden" name="action" value="update_password" />
 
     <.input
-      field={f[:password]}
+      field={@password_form[:password]}
       type="password"
       label="Neues Passwort"
       required
     />
 
     <.input
-      field={f[:password_confirmation]}
+      field={@password_form[:password_confirmation]}
       type="password"
       label="Neues Passwort bestätigen"
       required
@@ -101,7 +99,7 @@
         />
 
       </div>
-      <.error :for={msg <- f[:current_password].errors}>
+      <.error :for={msg <- @password_form[:current_password].errors}>
         {translate_error(msg)}
       </.error>
     </div>

@@ -1,12 +1,15 @@
 defmodule PegelclubExWeb.ScoreComponent do
-  use Phoenix.LiveComponent
+  use Phoenix.Component
 
   import PegelclubExWeb.Helpers
 
   use PegelclubExWeb, :verified_routes
   alias Phoenix.LiveView.JS
 
-  def render(assigns) do
+  attr :score, :map, required: true
+  attr :match_stats, :map, required: true
+
+  def score_box(assigns) do
     ~H"""
     <div class={"score-box box is-flex is-flex-direction-column my-0 #{if @score.has_payed, do: "has-payed"}"}>
       <header class="is-flex is-flex-direction-row is-justify-content-space-between">
@@ -169,17 +172,4 @@ defmodule PegelclubExWeb.ScoreComponent do
       "Abwesend"
     end
   end
-
-  # defp player_symbol(score, pudel_king_value) do
-  #   if score.penalty_pudel == pudel_king_value do
-  #     ""
-  #   else
-  #     "ri-user-3-fill ri-lg"
-  #   end
-  # end
-
-  # defp initials(player) do
-  #   player.name
-  #   |> String.at(0)
-  # end
 end

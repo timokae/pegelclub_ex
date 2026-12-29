@@ -4,7 +4,7 @@ defmodule PegelclubExWeb.UserSettingsController do
   alias PegelclubEx.Accounts
   alias PegelclubExWeb.UserAuth
 
-  plug :assign_email_and_password_changesets
+  plug :assign_forms
 
   def edit(conn, _params) do
     render(conn, :edit)
@@ -30,7 +30,7 @@ defmodule PegelclubExWeb.UserSettingsController do
         |> redirect(to: ~p"/users/settings")
 
       {:error, changeset} ->
-        render(conn, :edit, email_changeset: changeset)
+        render(conn, :edit, email_form: Phoenix.Component.to_form(changeset))
     end
   end
 
@@ -46,7 +46,7 @@ defmodule PegelclubExWeb.UserSettingsController do
         |> UserAuth.log_in_user(user)
 
       {:error, changeset} ->
-        render(conn, :edit, password_changeset: changeset)
+        render(conn, :edit, password_form: Phoenix.Component.to_form(changeset))
     end
   end
 
@@ -64,11 +64,14 @@ defmodule PegelclubExWeb.UserSettingsController do
     end
   end
 
-  defp assign_email_and_password_changesets(conn, _opts) do
+  defp assign_forms(conn, _opts) do
     user = conn.assigns.current_user
 
+    email_changeset = Accounts.change_user_email(user)
+    password_changeset = Accounts.change_user_password(user)
+
     conn
-    |> assign(:email_changeset, Accounts.change_user_email(user))
-    |> assign(:password_changeset, Accounts.change_user_password(user))
+    |> assign(:email_form, Phoenix.Component.to_form(email_changeset))
+    |> assign(:password_form, Phoenix.Component.to_form(password_changeset))
   end
 end

@@ -11,9 +11,15 @@
 
 <section class="content-container pt-6">
   <div class="is-flex is-justify-content-center is-flex-wrap-wrap has-gap-5">
-    <%= link "Gast hinzufügen", to: ~p"/matches/#{@match}/scores/new", class: "button has-soft-shadow" %>
-    <%= link "Control Panel", to: ~p"/control_panel_live/#{@match}", class: "button has-soft-shadow" %>
-    <%= link "Match Teams", to: ~p"/create_teams/#{@match}", class: "button has-soft-shadow" %>
+    <.link href={~p"/matches/#{@match}/scores/new"} class="button has-soft-shadow">
+      Gast hinzufügen
+    </.link>
+    <.link href={~p"/control_panel_live/#{@match}"} class="button has-soft-shadow">
+      Control Panel
+    </.link>
+    <.link href={~p"/create_teams/#{@match}"} class="button has-soft-shadow">
+      Match Teams
+    </.link>
   </div>
 
   <div class="mt-6 is-size-7">
@@ -40,9 +46,11 @@
 
   <span id="scores" phx-update="replace"></span>
   <div class="mt-6 is-flex is-flex-direction-column has-gap-2">
-    <%= for score <- @scores do %>
-      <.live_component module={PegelclubExWeb.ScoreComponent} id={dom_id(score, "score")} score={score} match_stats={@match_stats} />
-    <% end %>
+    <PegelclubExWeb.ScoreComponent.score_box
+      :for={score <- @scores}
+      score={score}
+      match_stats={@match_stats}
+    />
   </div>
 
   <div class="is-flex is-flex-direction-column is-size-7 mt-2 has-text-grey">
@@ -78,10 +86,12 @@
 
   <hr/>
 
-  <%= link "Spielstand löschen",
-    to: ~p"/matches/#{@match.id}",
-    method: :delete,
-    data: [confirm: "Spielstand wirklich entfernen?"],
-    class: "button is-ghost has-text-danger"
-  %>
+  <.link
+    href={~p"/matches/#{@match.id}"}
+    method="delete"
+    data-confirm="Spielstand wirklich entfernen?"
+    class="button is-ghost has-text-danger"
+  >
+    Spielstand löschen
+  </.link>
 </section>
