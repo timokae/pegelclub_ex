@@ -12,9 +12,9 @@ defmodule PegelclubEx.ScoresTest do
   @penalty_early_leave 100
 
   @penalty_pudel 25
-  @penalty_25  25
-  @penalty_50  50
-  @penalty_75  75
+  @penalty_25 25
+  @penalty_50 50
+  @penalty_75 75
   @penalty_100 100
   @penalty_125 125
   @penalty_150 150
@@ -25,7 +25,6 @@ defmodule PegelclubEx.ScoresTest do
   @starting_fee 1000
 
   describe "scores" do
-
     # DELAY
 
     test "penalty_delay returns 0 when is 0" do
@@ -193,79 +192,83 @@ defmodule PegelclubEx.ScoresTest do
     # PENALTY SUM
 
     test "sums all penalties (delay and early_leave below limit)" do
-      score = empty_score_fixture(%{
-        delay: 1,
-        early_leave: 1,
-        other: 1,
-        penalty_25: 1,
-        penalty_50: 1,
-        penalty_75: 1,
-        penalty_100: 1,
-        penalty_125: 1,
-        penalty_150: 1,
-        penalty_175: 1,
-        penalty_500: 1,
-        penalty_pudel: 1
-      })
+      score =
+        empty_score_fixture(%{
+          delay: 1,
+          early_leave: 1,
+          other: 1,
+          penalty_25: 1,
+          penalty_50: 1,
+          penalty_75: 1,
+          penalty_100: 1,
+          penalty_125: 1,
+          penalty_150: 1,
+          penalty_175: 1,
+          penalty_500: 1,
+          penalty_pudel: 1
+        })
 
       assert Scores.penalty_sum(score) == 1500
       assert Scores.penalty_sum(score, 2) == 1525
     end
 
     test "sums all penalties (delay and early_leave above limit)" do
-      score = empty_score_fixture(%{
-        delay: 11,
-        early_leave: 11,
-        other: 1,
-        penalty_25: 1,
-        penalty_50: 1,
-        penalty_75: 1,
-        penalty_100: 1,
-        penalty_125: 1,
-        penalty_150: 1,
-        penalty_175: 1,
-        penalty_500: 1,
-        penalty_pudel: 1
-      })
+      score =
+        empty_score_fixture(%{
+          delay: 11,
+          early_leave: 11,
+          other: 1,
+          penalty_25: 1,
+          penalty_50: 1,
+          penalty_75: 1,
+          penalty_100: 1,
+          penalty_125: 1,
+          penalty_150: 1,
+          penalty_175: 1,
+          penalty_500: 1,
+          penalty_pudel: 1
+        })
 
       assert Scores.penalty_sum(score) == 3300
       assert Scores.penalty_sum(score, 2) == 3325
     end
 
     test "sums all penalties and rounds pudel to 5" do
-      score = empty_score_fixture(%{
-        delay: 1,
-        early_leave: 1,
-        other: 1,
-        penalty_25: 1,
-        penalty_50: 1,
-        penalty_75: 1,
-        penalty_100: 1,
-        penalty_125: 1,
-        penalty_150: 1,
-        penalty_175: 1,
-        penalty_500: 1,
-        penalty_pudel: 1
-      })
+      score =
+        empty_score_fixture(%{
+          delay: 1,
+          early_leave: 1,
+          other: 1,
+          penalty_25: 1,
+          penalty_50: 1,
+          penalty_75: 1,
+          penalty_100: 1,
+          penalty_125: 1,
+          penalty_150: 1,
+          penalty_175: 1,
+          penalty_500: 1,
+          penalty_pudel: 1
+        })
 
       assert Scores.penalty_sum(score, 1) == 2000
     end
 
     test "sums all penalties and rounds pudel to 10" do
-      score = empty_score_fixture(%{
-        delay: 1,
-        early_leave: 1,
-        other: 1,
-        penalty_25: 1,
-        penalty_50: 1,
-        penalty_75: 1,
-        penalty_100: 1,
-        penalty_125: 1,
-        penalty_150: 1,
-        penalty_175: 1,
-        penalty_500: 1,
-        penalty_pudel: 21
-      })
+      score =
+        empty_score_fixture(%{
+          delay: 1,
+          early_leave: 1,
+          other: 1,
+          penalty_25: 1,
+          penalty_50: 1,
+          penalty_75: 1,
+          penalty_100: 1,
+          penalty_125: 1,
+          penalty_150: 1,
+          penalty_175: 1,
+          penalty_500: 1,
+          penalty_pudel: 21
+        })
 
       assert Scores.penalty_sum(score, 21) == 2500
     end
@@ -287,8 +290,16 @@ defmodule PegelclubEx.ScoresTest do
         penalty_75: 1,
         penalty_pudel: 1
       }
-      regular_score = empty_score_fixture(attrs)
-      guest_score = guest_score_fixture(attrs)
+
+      regular_score =
+        attrs
+        |> empty_score_fixture()
+        |> PegelclubEx.Repo.preload(:player)
+
+      guest_score =
+        attrs
+        |> guest_score_fixture()
+        |> PegelclubEx.Repo.preload(:player)
 
       assert Scores.total(regular_score, 2) == 1525 + @starting_fee
       assert Scores.total(guest_score, 2) == 1525 + @guest_starting_fee

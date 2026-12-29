@@ -8,7 +8,7 @@ defmodule PegelclubEx.Game do
   alias PegelclubEx.Game.{Score, Scores, Match, Matches, Player, Players}
 
   # SCORES
-  def list_scores, do: Scores.list
+  def list_scores, do: Scores.list()
 
   def get_score!(id), do: Scores.get!(id)
 
@@ -36,7 +36,9 @@ defmodule PegelclubEx.Game do
   def subscribe_to_scores(), do: Scores.subscribe()
 
   def penalty_sum(%Score{} = score), do: Scores.penalty_sum(score)
-  def penalty_sum(%Score{} = score, pudel_king_value), do: Scores.penalty_sum(score, pudel_king_value)
+
+  def penalty_sum(%Score{} = score, pudel_king_value),
+    do: Scores.penalty_sum(score, pudel_king_value)
 
   # MATCHES
 

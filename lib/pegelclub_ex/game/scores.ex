@@ -1,4 +1,5 @@
 defmodule PegelclubEx.Game.Scores do
+  import Ecto.Query
 
   alias PegelclubEx.Repo
   alias PegelclubEx.Game.{Players, Score}
@@ -10,9 +11,9 @@ defmodule PegelclubEx.Game.Scores do
   @penalty_early_leave 100
 
   @penalty_pudel 25
-  @penalty_25  25
-  @penalty_50  50
-  @penalty_75  75
+  @penalty_25 25
+  @penalty_50 50
+  @penalty_75 75
   @penalty_100 100
   @penalty_125 125
   @penalty_150 150
@@ -47,27 +48,30 @@ defmodule PegelclubEx.Game.Scores do
   end
 
   def increase_penalty(%Score{} = score, penalty) do
-    old_value = Map.get(score, penalty)
+    query = from(s in Score, where: s.id == ^score.id, select: s)
 
-    result =
-      Score.penalty_changeset(score, Map.put(%{}, penalty, old_value + 1))
-      |> Repo.update()
-
-    case result do
-      {:ok, score} ->
-        broadcast(result, :score_updated)
+    case Repo.update_all(query, inc: [{penalty, 1}]) do
+      {1, [score]} ->
+        broadcast({:ok, score}, :score_updated)
         broadcast_feed_item_added({:ok, %{score: score, penalty: penalty}})
-      {:error, _reason} ->
-        broadcast_feed_item_added(result)
+
+      {0, _} ->
+        {:error, :not_found}
     end
   end
 
   def decrease_penalty(%Score{} = score, penalty) do
-    old_value = Map.get(score, penalty)
+    query =
+      from(
+        s in Score,
+        where: s.id == ^score.id and field(s, ^penalty) > 0,
+        select: s
+      )
 
-    Score.penalty_changeset(score, Map.put(%{}, penalty, old_value - 1))
-    |> Repo.update()
-    |> broadcast(:score_updated)
+    case Repo.update_all(query, inc: [{penalty, -1}]) do
+      {1, [score]} -> broadcast({:ok, score}, :score_updated)
+      {0, _} -> {:error, :not_found}
+    end
   end
 
   def delete(%Score{} = score) do
@@ -87,7 +91,8 @@ defmodule PegelclubEx.Game.Scores do
       penalty_delay(score),
       penalty_early_leave(score),
       penalty_other(score)
-    ] |> Enum.sum()
+    ]
+    |> Enum.sum()
   end
 
   def penalty_sum(score, pudel_king_value) do
@@ -113,7 +118,7 @@ defmodule PegelclubEx.Game.Scores do
   def penalty_other(%Score{} = score), do: score.other * 100
 
   def penalty_pudel(%Score{} = score, pudel_king_value) do
-    result = score.penalty_pudel * @penalty_pudel;
+    result = score.penalty_pudel * @penalty_pudel
 
     if score.penalty_pudel == pudel_king_value do
       Float.ceil(result / 500) * 500
@@ -123,8 +128,6 @@ defmodule PegelclubEx.Game.Scores do
   end
 
   def total(score, pudel_king_value) do
-    score = score |> Repo.preload(:player)
-
     penalty_sum(score, pudel_king_value) + Players.starting_fee(score.player)
   end
 
@@ -137,12 +140,12 @@ defmodule PegelclubEx.Game.Scores do
   end
 
   defp broadcast({:error, _reason} = error, _event), do: error
+
   defp broadcast({:ok, score}, event) do
     Phoenix.PubSub.broadcast(PegelclubEx.PubSub, "match_scores_#{score.match_id}", {event, score})
     {:ok, score}
   end
 
-  defp broadcast_feed_item_added({:error, _reason} = error), do: error
   defp broadcast_feed_item_added({:ok, item}) do
     Phoenix.PubSub.broadcast(PegelclubEx.PubSub, "match_scores", {:feed_item_added, item})
     {:ok, item}

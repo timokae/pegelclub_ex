@@ -2,14 +2,19 @@ defmodule PegelclubEx.Game.Matches do
   import Ecto.Query, warn: false
 
   alias PegelclubEx.Repo
+
   alias PegelclubEx.Game.{
-    Match, Matches, MatchQuery,
+    Match,
+    Matches,
+    MatchQuery,
     Scores,
-    Player, Players
+    Player,
+    Players
   }
 
   def list do
-    Repo.all(Match)
+    MatchQuery.all()
+    |> Repo.all()
   end
 
   def get!(id) do
@@ -32,17 +37,12 @@ defmodule PegelclubEx.Game.Matches do
   end
 
   def list_addable_guests(match) do
-    guests = match
-      |> Matches.list_guests
+    guests =
+      match
+      |> Matches.list_guests()
       |> Enum.map(fn s -> s.player end)
 
     Players.list_active_guests() -- guests
-  end
-
-  def pudel_king_value(%Match{} = match) do
-    match
-    |> MatchQuery.with_scores()
-    |> Repo.aggregate(:max, :penalty_pudel)
   end
 
   def sorted_scores(%Match{} = match) do
@@ -53,25 +53,23 @@ defmodule PegelclubEx.Game.Matches do
 
   def total(%Match{} = match, pudel_king) do
     match
-      |> Map.get(:scores)
-      |> Enum.filter(fn s -> s.is_present == true end)
-      |> Map.new(fn s -> {s.id, Scores.total(s, pudel_king)} end)
+    |> Map.get(:scores)
+    |> Enum.filter(fn s -> s.is_present == true end)
+    |> Map.new(fn s -> {s.id, Scores.total(s, pudel_king)} end)
   end
 
   def stats(%Match{} = match) do
-    match =
-      if Ecto.assoc_loaded?(match.scores),
-        do: match,
-        else: Repo.preload(match, scores: :player)
+    match = Repo.preload(match, scores: :player)
 
     pudel_king =
-      if Ecto.assoc_loaded?(match.scores),
-        do: match.scores |> Enum.map(& &1.penalty_pudel) |> Enum.max(fn -> 0 end),
-        else: pudel_king_value(match)
+      match.scores
+      |> Enum.map(& &1.penalty_pudel)
+      |> Enum.max(fn -> 0 end)
 
     score_totals = total(match, pudel_king)
 
-    match_total = score_totals
+    match_total =
+      score_totals
       |> Map.values()
       |> Enum.sum()
 
@@ -84,8 +82,8 @@ defmodule PegelclubEx.Game.Matches do
 
     penalties_not_present =
       Enum.filter(match.scores, fn s -> s.is_present == false end)
-      |> Enum.map(fn s ->  Scores.penalty_other(s) end)
-      |> Enum.sum
+      |> Enum.map(fn s -> Scores.penalty_other(s) end)
+      |> Enum.sum()
 
     %{
       pudel_king_value: pudel_king,
@@ -111,16 +109,11 @@ defmodule PegelclubEx.Game.Matches do
   end
 
   def create_with_scores(attrs) do
-    match = create(attrs)
-
-    case match do
-      {:ok, match } ->
-        for player <- Players.list_active_regulars() do
-          add_player(match, player)
-        end
+    Repo.transact(fn ->
+      with {:ok, match} <- create(attrs) do
+        for player <- Players.list_active_regulars(), do: {:ok, _} = add_player(match, player)
         {:ok, match}
-      {:error, changeset} ->
-        {:error, changeset}
-    end
+      end
+    end)
   end
 end
